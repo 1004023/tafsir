@@ -43,9 +43,6 @@
             color: #1a3a0a;
             font-weight: 700;
         }
-        .header h1 span {
-            display: inline-block;
-        }
         .header .subtitle {
             color: #6b5b4a;
             font-size: 15px;
@@ -143,13 +140,6 @@
         .btn-danger:hover {
             background: #a93226;
         }
-        .btn-success {
-            background: #27ae60;
-            color: white;
-        }
-        .btn-success:hover {
-            background: #229954;
-        }
         .menu-bar {
             display: flex;
             gap: 10px;
@@ -180,14 +170,8 @@
             animation: fadeIn 0.5s ease;
         }
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         .page-header {
             background: linear-gradient(135deg, #1a3a0a, #2d6b1a);
@@ -312,12 +296,8 @@
             margin-bottom: 15px;
         }
         @keyframes spin {
-            0% {
-                transform: rotate(0deg);
-            }
-            100% {
-                transform: rotate(360deg);
-            }
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
         .toast {
             position: fixed;
@@ -334,14 +314,8 @@
             animation: slideDown 0.5s ease;
         }
         @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateX(-50%) translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(-50%) translateY(0);
-            }
+            from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
         }
         .toast.show {
             display: block;
@@ -441,52 +415,20 @@
             border-radius: 4px;
         }
         @media (max-width: 768px) {
-            .container {
-                padding: 15px;
-            }
-            .header h1 {
-                font-size: 20px;
-            }
-            .header .dua {
-                font-size: 13px;
-                padding: 10px 15px;
-            }
-            .input-area {
-                flex-direction: column;
-                padding: 15px;
-            }
-            .input-group {
-                width: 100%;
-                justify-content: center;
-            }
-            .menu-bar .btn {
-                min-width: 70px;
-                font-size: 12px;
-                padding: 6px 10px;
-            }
-            .verse-text {
-                font-size: 18px;
-            }
-            .page-header {
-                flex-direction: column;
-                text-align: center;
-                gap: 8px;
-            }
-            .dua-section p {
-                font-size: 15px;
-            }
+            .container { padding: 15px; }
+            .header h1 { font-size: 20px; }
+            .header .dua { font-size: 13px; padding: 10px 15px; }
+            .input-area { flex-direction: column; padding: 15px; }
+            .input-group { width: 100%; justify-content: center; }
+            .menu-bar .btn { min-width: 70px; font-size: 12px; padding: 6px 10px; }
+            .verse-text { font-size: 18px; }
+            .page-header { flex-direction: column; text-align: center; gap: 8px; }
+            .dua-section p { font-size: 15px; }
         }
         @media (max-width: 480px) {
-            .verse-text {
-                font-size: 16px;
-            }
-            .verse-tafsir {
-                font-size: 14px;
-            }
-            .btn {
-                font-size: 13px;
-                padding: 8px 12px;
-            }
+            .verse-text { font-size: 16px; }
+            .verse-tafsir { font-size: 14px; }
+            .btn { font-size: 13px; padding: 8px 12px; }
         }
         #welcomeMessage {
             text-align: center;
@@ -573,9 +515,9 @@
         // ============================================
         // المتغيرات العامة
         // ============================================
-        const CACHE_KEY = 'tafsir_cache_v2';
-        const BOOKMARKS_KEY = 'quran_bookmarks_v2';
-        const HISTORY_KEY = 'quran_history_v2';
+        const CACHE_KEY = 'tafsir_cache_v3';
+        const BOOKMARKS_KEY = 'quran_bookmarks_v3';
+        const HISTORY_KEY = 'quran_history_v3';
         let currentPage = 81;
         let currentData = null;
         let isBookmarked = false;
@@ -584,120 +526,29 @@
         // أسماء السور
         // ============================================
         const SURAH_NAMES = {
-            1: 'الفاتحة',
-            2: 'البقرة',
-            3: 'آل عمران',
-            4: 'النساء',
-            5: 'المائدة',
-            6: 'الأنعام',
-            7: 'الأعراف',
-            8: 'الأنفال',
-            9: 'التوبة',
-            10: 'يونس',
-            11: 'هود',
-            12: 'يوسف',
-            13: 'الرعد',
-            14: 'إبراهيم',
-            15: 'الحجر',
-            16: 'النحل',
-            17: 'الإسراء',
-            18: 'الكهف',
-            19: 'مريم',
-            20: 'طه',
-            21: 'الأنبياء',
-            22: 'الحج',
-            23: 'المؤمنون',
-            24: 'النور',
-            25: 'الفرقان',
-            26: 'الشعراء',
-            27: 'النمل',
-            28: 'القصص',
-            29: 'العنكبوت',
-            30: 'الروم',
-            31: 'لقمان',
-            32: 'السجدة',
-            33: 'الأحزاب',
-            34: 'سبأ',
-            35: 'فاطر',
-            36: 'يس',
-            37: 'الصافات',
-            38: 'ص',
-            39: 'الزمر',
-            40: 'غافر',
-            41: 'فصلت',
-            42: 'الشورى',
-            43: 'الزخرف',
-            44: 'الدخان',
-            45: 'الجاثية',
-            46: 'الأحقاف',
-            47: 'محمد',
-            48: 'الفتح',
-            49: 'الحجرات',
-            50: 'ق',
-            51: 'الذاريات',
-            52: 'الطور',
-            53: 'النجم',
-            54: 'القمر',
-            55: 'الرحمن',
-            56: 'الواقعة',
-            57: 'الحديد',
-            58: 'المجادلة',
-            59: 'الحشر',
-            60: 'الممتحنة',
-            61: 'الصف',
-            62: 'الجمعة',
-            63: 'المنافقون',
-            64: 'التغابن',
-            65: 'الطلاق',
-            66: 'التحريم',
-            67: 'الملك',
-            68: 'القلم',
-            69: 'الحاقة',
-            70: 'المعارج',
-            71: 'نوح',
-            72: 'الجن',
-            73: 'المزمل',
-            74: 'المدثر',
-            75: 'القيامة',
-            76: 'الإنسان',
-            77: 'المرسلات',
-            78: 'النبأ',
-            79: 'النازعات',
-            80: 'عبس',
-            81: 'التكوير',
-            82: 'الانفطار',
-            83: 'المطففين',
-            84: 'الانشقاق',
-            85: 'البروج',
-            86: 'الطارق',
-            87: 'الأعلى',
-            88: 'الغاشية',
-            89: 'الفجر',
-            90: 'البلد',
-            91: 'الشمس',
-            92: 'الليل',
-            93: 'الضحى',
-            94: 'الشرح',
-            95: 'التين',
-            96: 'العلق',
-            97: 'القدر',
-            98: 'البينة',
-            99: 'الزلزلة',
-            100: 'العاديات',
-            101: 'القارعة',
-            102: 'التكاثر',
-            103: 'العصر',
-            104: 'الهمزة',
-            105: 'الفيل',
-            106: 'قريش',
-            107: 'الماعون',
-            108: 'الكوثر',
-            109: 'الكافرون',
-            110: 'النصر',
-            111: 'المسد',
-            112: 'الإخلاص',
-            113: 'الفلق',
-            114: 'الناس'
+            1: 'الفاتحة', 2: 'البقرة', 3: 'آل عمران', 4: 'النساء', 5: 'المائدة',
+            6: 'الأنعام', 7: 'الأعراف', 8: 'الأنفال', 9: 'التوبة', 10: 'يونس',
+            11: 'هود', 12: 'يوسف', 13: 'الرعد', 14: 'إبراهيم', 15: 'الحجر',
+            16: 'النحل', 17: 'الإسراء', 18: 'الكهف', 19: 'مريم', 20: 'طه',
+            21: 'الأنبياء', 22: 'الحج', 23: 'المؤمنون', 24: 'النور', 25: 'الفرقان',
+            26: 'الشعراء', 27: 'النمل', 28: 'القصص', 29: 'العنكبوت', 30: 'الروم',
+            31: 'لقمان', 32: 'السجدة', 33: 'الأحزاب', 34: 'سبأ', 35: 'فاطر',
+            36: 'يس', 37: 'الصافات', 38: 'ص', 39: 'الزمر', 40: 'غافر',
+            41: 'فصلت', 42: 'الشورى', 43: 'الزخرف', 44: 'الدخان', 45: 'الجاثية',
+            46: 'الأحقاف', 47: 'محمد', 48: 'الفتح', 49: 'الحجرات', 50: 'ق',
+            51: 'الذاريات', 52: 'الطور', 53: 'النجم', 54: 'القمر', 55: 'الرحمن',
+            56: 'الواقعة', 57: 'الحديد', 58: 'المجادلة', 59: 'الحشر', 60: 'الممتحنة',
+            61: 'الصف', 62: 'الجمعة', 63: 'المنافقون', 64: 'التغابن', 65: 'الطلاق',
+            66: 'التحريم', 67: 'الملك', 68: 'القلم', 69: 'الحاقة', 70: 'المعارج',
+            71: 'نوح', 72: 'الجن', 73: 'المزمل', 74: 'المدثر', 75: 'القيامة',
+            76: 'الإنسان', 77: 'المرسلات', 78: 'النبأ', 79: 'النازعات', 80: 'عبس',
+            81: 'التكوير', 82: 'الانفطار', 83: 'المطففين', 84: 'الانشقاق', 85: 'البروج',
+            86: 'الطارق', 87: 'الأعلى', 88: 'الغاشية', 89: 'الفجر', 90: 'البلد',
+            91: 'الشمس', 92: 'الليل', 93: 'الضحى', 94: 'الشرح', 95: 'التين',
+            96: 'العلق', 97: 'القدر', 98: 'البينة', 99: 'الزلزلة', 100: 'العاديات',
+            101: 'القارعة', 102: 'التكاثر', 103: 'العصر', 104: 'الهمزة', 105: 'الفيل',
+            106: 'قريش', 107: 'الماعون', 108: 'الكوثر', 109: 'الكافرون', 110: 'النصر',
+            111: 'المسد', 112: 'الإخلاص', 113: 'الفلق', 114: 'الناس'
         };
 
         function getSurahName(num) {
@@ -722,6 +573,10 @@
             setTimeout(() => { toast.className = 'toast'; }, 4000);
         }
 
+        // ============================================
+        // جلب التفسير - نسخة مبسطة وسريعة
+        // ============================================
+
         async function loadPage() {
             const input = document.getElementById('pageInput');
             let page = parseInt(input.value);
@@ -732,14 +587,7 @@
             }
 
             currentPage = page;
-            await fetchPageTafsir(page);
-        }
 
-        // ============================================
-        // جلب التفسير - الطريقة المحسنة
-        // ============================================
-
-        async function fetchPageTafsir(page) {
             const tafsirArea = document.getElementById('tafsirArea');
             const loading = document.getElementById('loadingState');
             const welcome = document.getElementById('welcomeMessage');
@@ -761,6 +609,7 @@
                     progressBar.classList.remove('active');
                     tafsirArea.classList.add('active');
                     addToHistory(page);
+                    showToast(`✅ تم تحميل الصفحة ${page} من الكاش`);
                     return;
                 }
 
@@ -786,20 +635,15 @@
                 let completed = 0;
                 const total = verses.length;
 
-                // 3. جلب التفسير لكل آية - باستخدام واجهة بديلة
+                // 3. جلب التفسير لكل آية
                 for (const verse of verses) {
                     const surah = verse.chapter_id;
                     const ayah = verse.verse_number;
 
                     pageData.surahs.add(surah);
 
-                    // محاولة جلب التفسير
-                    let tafsirText = await fetchTafsirImproved(surah, ayah);
-
-                    // إذا فشل، نعرض رسالة واضحة
-                    if (!tafsirText || tafsirText.includes('خطأ')) {
-                        tafsirText = '⚠️ لم يتوفر تفسير لهذه الآية حالياً';
-                    }
+                    // جلب التفسير
+                    let tafsirText = await fetchTafsirSimple(surah, ayah);
 
                     pageData.verses.push({
                         key: verse.verse_key,
@@ -825,14 +669,24 @@
             } catch (error) {
                 console.error(error);
                 showToast('❌ حدث خطأ: ' + error.message, true);
+                
+                // عرض رسالة خطأ مع زر إعادة المحاولة
                 document.getElementById('tafsirContent').innerHTML = `
-                            <div style="text-align:center; padding:40px; color:#c0392b;">
-                                <div style="font-size:48px;">😔</div>
-                                <h3>عذراً، حدث خطأ</h3>
-                                <p>${error.message}</p>
-                                <button class="btn btn-primary" onclick="loadPage()" style="margin-top:15px;">🔄 إعادة المحاولة</button>
-                            </div>
-                        `;
+                    <div style="text-align:center; padding:40px; color:#c0392b;">
+                        <div style="font-size:48px;">😔</div>
+                        <h3>عذراً، حدث خطأ</h3>
+                        <p>${error.message}</p>
+                        <p style="font-size:14px; color:#666; margin-top:10px;">
+                            💡 تأكد من اتصالك بالإنترنت، ثم حاول مرة أخرى
+                        </p>
+                        <button class="btn btn-primary" onclick="loadPage()" style="margin-top:15px;">
+                            🔄 إعادة المحاولة
+                        </button>
+                        <button class="btn btn-secondary" onclick="loadSampleData()" style="margin-top:10px; margin-right:10px;">
+                            📖 عرض نموذج تفسير
+                        </button>
+                    </div>
+                `;
                 tafsirArea.classList.add('active');
             } finally {
                 loading.style.display = 'none';
@@ -842,20 +696,24 @@
         }
 
         // ============================================
-        // جلب التفسير - طريقة محسنة مع واجهة بديلة
+        // جلب التفسير - طريقة بسيطة وسريعة
         // ============================================
 
-        async function fetchTafsirImproved(surah, ayah) {
-            // المحاولة الأولى: API الرئيسي
+        async function fetchTafsirSimple(surah, ayah) {
             try {
+                // استخدام API الرئيسي مع timeout
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 8000); // 8 ثواني مهلة
+
                 const url = `https://quran.com/api/v4/tafsirs?verse_key=${surah}:${ayah}&tafsir_id=2`;
-                const response = await fetch(url);
+                const response = await fetch(url, { signal: controller.signal });
+                clearTimeout(timeoutId);
 
                 if (response.ok) {
                     const data = await response.json();
                     if (data.tafsirs && data.tafsirs.length > 0) {
                         const text = data.tafsirs[0].text || '';
-                        // تنظيف النص
+                        // تنظيف النص من HTML
                         const temp = document.createElement('div');
                         temp.innerHTML = text;
                         let cleanText = temp.textContent || temp.innerText || '';
@@ -866,39 +724,47 @@
                     }
                 }
             } catch (e) {
-                console.log('API 1 فشل، نحاول الطريقة الثانية');
+                console.log(`فشل جلب تفسير ${surah}:${ayah}`);
             }
 
-            // المحاولة الثانية: استخدام واجهة بديلة (tafsir.app)
-            try {
-                const url2 = `https://tafsir.app/api/tafsir/saadi/${surah}/${ayah}`;
-                const response2 = await fetch(url2);
-                if (response2.ok) {
-                    const data2 = await response2.json();
-                    if (data2 && data2.tafsir) {
-                        return data2.tafsir;
+            // إذا فشل، نرجع رسالة واضحة
+            return '⚠️ لم يتوفر تفسير لهذه الآية حالياً';
+        }
+
+        // ============================================
+        // عرض نموذج تفسير (في حالة فشل الاتصال)
+        // ============================================
+
+        function loadSampleData() {
+            const sampleData = {
+                page: currentPage,
+                verses: [
+                    {
+                        ayah: 1,
+                        surah: 1,
+                        text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+                        tafsir: 'أي: أبدأ بكل اسم لله تعالى، فالاسم: هو اللفظ الدال على المعنى، وسمي الله به لأنه إله معبود.'
+                    },
+                    {
+                        ayah: 2,
+                        surah: 1,
+                        text: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ',
+                        tafsir: 'الحمد هو الثناء على الله بصفات الكمال، وبأفعاله الدالة على رحمته وحكمته.'
+                    },
+                    {
+                        ayah: 3,
+                        surah: 1,
+                        text: 'الرَّحْمَٰنِ الرَّحِيمِ',
+                        tafsir: 'الرحمن: الذي وسعت رحمته كل شيء، والرحيم: الذي وسعت رحمته المؤمنين خاصة.'
                     }
-                }
-            } catch (e) {
-                console.log('API 2 فشل');
-            }
+                ],
+                surahs: new Set([1])
+            };
 
-            // المحاولة الثالثة: استخدام واجهة Quran complex
-            try {
-                const url3 = `https://api.qurancomplex.gov.sa/api/tafsir/saadi/${surah}/${ayah}`;
-                const response3 = await fetch(url3);
-                if (response3.ok) {
-                    const data3 = await response3.json();
-                    if (data3 && data3.data && data3.data.tafsir) {
-                        return data3.data.tafsir;
-                    }
-                }
-            } catch (e) {
-                console.log('API 3 فشل');
-            }
-
-            // إذا فشلت كل المحاولات
-            return '⚠️ تعذر جلب التفسير، حاول تحديث الصفحة';
+            currentData = sampleData;
+            displayTafsir(sampleData);
+            document.getElementById('tafsirArea').classList.add('active');
+            showToast('📖 هذا نموذج تفسير للعرض (غير متصل)');
         }
 
         // ============================================
@@ -919,51 +785,49 @@
             }
 
             let html = `
-                        <div class="page-header">
-                            <h2>📖 تفسير الصفحة رقم ${data.page} من القرآن الكريم 🤍</h2>
-                            <div>
-                                <span class="badge">📚 ${surahNames.join('، ')}</span>
-                                <span class="badge" style="margin-right:10px;">📊 ${data.verses.length} آية</span>
-                                <span class="bookmark-star ${isBookmarked ? '' : 'inactive'}" 
-                                      onclick="toggleBookmark()" 
-                                      title="${isBookmarked ? 'حذف العلامة' : 'إضافة علامة'}">
-                                    ${isBookmarked ? '⭐' : '☆'}
-                                </span>
-                            </div>
-                        </div>
-                    `;
+                <div class="page-header">
+                    <h2>📖 تفسير الصفحة رقم ${data.page} من القرآن الكريم 🤍</h2>
+                    <div>
+                        <span class="badge">📚 ${surahNames.join('، ')}</span>
+                        <span class="badge" style="margin-right:10px;">📊 ${data.verses.length} آية</span>
+                        <span class="bookmark-star ${isBookmarked ? '' : 'inactive'}" 
+                              onclick="toggleBookmark()" 
+                              title="${isBookmarked ? 'حذف العلامة' : 'إضافة علامة'}">
+                            ${isBookmarked ? '⭐' : '☆'}
+                        </span>
+                    </div>
+                </div>
+            `;
 
             data.verses.forEach((verse) => {
                 const surahName = getSurahName(verse.surah);
-                const isError = verse.tafsir.includes('⚠️') || verse.tafsir.includes('خطأ') || verse.tafsir.includes(
-                'تعذر');
+                const isError = verse.tafsir.includes('⚠️') || verse.tafsir.includes('خطأ');
 
                 html += `
-                            <div class="verse-card">
-                                <div>
-                                    <span class="verse-number">${verse.ayah}</span>
-                                    <span class="verse-surah">سورة ${surahName}</span>
-                                </div>
-                                <div class="verse-text">${verse.text}</div>
-                                <div class="verse-tafsir ${isError ? 'error' : ''}">${verse.tafsir}</div>
-                            </div>
-                        `;
+                    <div class="verse-card">
+                        <div>
+                            <span class="verse-number">${verse.ayah}</span>
+                            <span class="verse-surah">سورة ${surahName}</span>
+                        </div>
+                        <div class="verse-text">${verse.text}</div>
+                        <div class="verse-tafsir ${isError ? 'error' : ''}">${verse.tafsir}</div>
+                    </div>
+                `;
             });
 
             // إضافة الدعاء
             html += `
-                        <div class="dua-section">
-                            <h3>🤍 دعاء</h3>
-                            <p>
-                                ربِّ ارحمها واغفر لها وعافها واعفُ عنها واسكنها الجنة بغير حساب ولا سابقة عذاب 🤍<br>
-                                <span class="highlight-name">لا تنسوا جميع أمواتنا وأموات المسلمين بالدعاء 🤍</span>
-                            </p>
-                        </div>
-                    `;
+                <div class="dua-section">
+                    <h3>🤍 دعاء</h3>
+                    <p>
+                        ربِّ ارحمها واغفر لها وعافها واعفُ عنها واسكنها الجنة بغير حساب ولا سابقة عذاب 🤍<br>
+                        <span class="highlight-name">لا تنسوا جميع أمواتنا وأموات المسلمين بالدعاء 🤍</span>
+                    </p>
+                </div>
+            `;
 
             content.innerHTML = html;
             area.classList.add('active');
-
             document.getElementById('scrollTop').style.display = 'block';
         }
 
@@ -993,7 +857,7 @@
                 localStorage.removeItem(CACHE_KEY);
                 showToast('✅ تم مسح الكاش بنجاح');
                 if (currentData) {
-                    fetchPageTafsir(currentData.page);
+                    loadPage();
                 }
             }
         }
@@ -1065,17 +929,17 @@
             for (const page of pages) {
                 const info = bookmarks[page];
                 html += `
-                            <div style="display:flex; justify-content:space-between; align-items:center; padding:10px; border-bottom:1px solid #eee;">
-                                <div>
-                                    <strong>📄 صفحة ${page}</strong>
-                                    <div style="font-size:12px; color:#999;">${info.timestamp}</div>
-                                </div>
-                                <div>
-                                    <button class="btn btn-primary" onclick="loadBookmarkPage(${page})" style="padding:5px 15px; font-size:13px;">عرض</button>
-                                    <button class="btn btn-danger" onclick="removeBookmark(${page})" style="padding:5px 10px; font-size:13px;">✕</button>
-                                </div>
-                            </div>
-                        `;
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:10px; border-bottom:1px solid #eee;">
+                        <div>
+                            <strong>📄 صفحة ${page}</strong>
+                            <div style="font-size:12px; color:#999;">${info.timestamp}</div>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary" onclick="loadBookmarkPage(${page})" style="padding:5px 15px; font-size:13px;">عرض</button>
+                            <button class="btn btn-danger" onclick="removeBookmark(${page})" style="padding:5px 10px; font-size:13px;">✕</button>
+                        </div>
+                    </div>
+                `;
             }
 
             const modal = document.getElementById('searchModal');
@@ -1148,12 +1012,12 @@
             } else {
                 for (const result of results) {
                     html += `
-                                <div class="search-result-item">
-                                    <strong>الآية ${result.ayah} (سورة ${getSurahName(result.surah)})</strong>
-                                    <div style="margin:5px 0; font-size:14px; color:#666;">${highlightText(result.text, keyword)}</div>
-                                    <div style="font-size:13px; color:#888;">${highlightText(result.tafsir.substring(0, 200), keyword)}...</div>
-                                </div>
-                            `;
+                        <div class="search-result-item">
+                            <strong>الآية ${result.ayah} (سورة ${getSurahName(result.surah)})</strong>
+                            <div style="margin:5px 0; font-size:14px; color:#666;">${highlightText(result.text, keyword)}</div>
+                            <div style="font-size:13px; color:#888;">${highlightText(result.tafsir.substring(0, 200), keyword)}...</div>
+                        </div>
+                    `;
                 }
             }
 
@@ -1228,7 +1092,10 @@
 
         window.addEventListener('DOMContentLoaded', function() {
             document.getElementById('pageInput').value = 81;
-            loadPage();
+            // محاولة تحميل الصفحة
+            setTimeout(() => {
+                loadPage();
+            }, 500);
         });
 
         console.log('🕌 برنامج تفسير القرآن الكريم جاهز!');
