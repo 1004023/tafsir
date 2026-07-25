@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📖 تفسير القرآن الكريم - تفسير السعدي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f5f3f0 0%, #e8e0d8 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* تزيين أعلى الصفحة */
+        .header-decoration {
+            background: linear-gradient(135deg, #2d5016, #4a7c2a);
+            height: 8px;
+            border-radius: 20px 20px 0 0;
+            margin: -30px -30px 20px -30px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 2px solid #e8e0d8;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #2d5016;
+            font-weight: 700;
+        }
+
+        .header h1 span {
+            display: inline-block;
+            animation: shimmer 2s infinite;
+        }
+
+        .header p {
+            color: #6b5b4a;
+            font-size: 16px;
+            margin-top: 5px;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* منطقة الإدخال */
+        .input-area {
+            background: #f8f6f3;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            color: #3d2b1a;
+            font-size: 16px;
+        }
+
+        .input-group input {
+            width: 80px;
+            padding: 10px 15px;
+            border: 2px solid #d4c5b5;
+            border-radius: 10px;
+            font-size: 16px;
+            text-align: center;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #4a7c2a;
+            box-shadow: 0 0 0 3px rgba(74, 124, 42, 0.2);
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2d5016, #4a7c2a);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(74, 124, 42, 0.3);
+        }
+
+        .btn-secondary {
+            background: #e8e0d8;
+            color: #3d2b1a;
+        }
+
+        .btn-secondary:hover {
+            background: #d4c5b5;
+        }
+
+        .btn-danger {
+            background: #c0392b;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #a93226;
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(243, 156, 18, 0.3);
+        }
+
+        /* القائمة المنسدلة للخيارات */
+        .menu-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f6f3;
+            border-radius: 15px;
+            justify-content: center;
+        }
+
+        .menu-bar .btn {
+            flex: 1;
+            min-width: 120px;
+            justify-content: center;
+        }
+
+        /* منطقة عرض التفسير */
+        .tafsir-area {
+            background: #fdfcfb;
+            border-radius: 15px;
+            padding: 20px;
+            min-height: 300px;
+            border: 1px solid #e8e0d8;
+            display: none;
+        }
+
+        .tafsir-area.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #2d5016, #4a7c2a);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .page-header h2 {
+            font-size: 22px;
+        }
+
+        .page-header .badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .verse-card {
+            background: white;
+            border: 1px solid #e8e0d8;
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+            border-right: 4px solid #4a7c2a;
+        }
+
+        .verse-card:hover {
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+            transform: translateX(-3px);
+        }
+
+        .verse-number {
+            display: inline-block;
+            background: #2d5016;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .verse-surah {
+            color: #6b5b4a;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .verse-text {
+            font-size: 20px;
+            line-height: 1.8;
+            color: #1a1a1a;
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f6f3;
+            border-radius: 8px;
+            font-family: 'Amiri', 'Traditional Arabic', serif;
+        }
+
+        .verse-tafsir {
+            background: #fdf8f0;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border-right: 3px solid #f39c12;
+            margin-top: 8px;
+            color: #3d2b1a;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .verse-tafsir::before {
+            content: "✨ التفسير: ";
+            font-weight: 600;
+            color: #2d5016;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px 20px;
+            color: #6b5b4a;
+        }
+
+        .loading .spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e8e0d8;
+            border-top: 4px solid #4a7c2a;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* نافذة البحث */
+        .search-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .search-modal.active {
+            display: flex;
+        }
+
+        .search-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .search-content h3 {
+            color: #2d5016;
+            margin-bottom: 15px;
+        }
+
+        .search-result-item {
+            padding: 12px;
+            border-bottom: 1px solid #e8e0d8;
+            margin-bottom: 10px;
+        }
+
+        .search-result-item .highlight {
+            background: #f39c12;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        /* زر التمرير للأعلى */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: #2d5016;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            display: none;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+
+        .scroll-top:hover {
+            transform: scale(1.1);
+            background: #4a7c2a;
+        }
+
+        /* رسائل التنبيه */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2d5016;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+            z-index: 2000;
+            display: none;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        /* استجابة للجوال */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .input-area {
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            .input-group {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .menu-bar .btn {
+                min-width: 80px;
+                font-size: 13px;
+                padding: 8px 12px;
+            }
+
+            .verse-text {
+                font-size: 18px;
+            }
+
+            .page-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .verse-text {
+                font-size: 16px;
+            }
+
+            .verse-tafsir {
+                font-size: 14px;
+            }
+
+            .btn {
+                font-size: 14px;
+                padding: 8px 16px;
+            }
+        }
+
+        /* شريط التقدم */
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #e8e0d8;
+            border-radius: 2px;
+            margin: 10px 0;
+            overflow: hidden;
+            display: none;
+        }
+
+        .progress-bar.active {
+            display: block;
+        }
+
+        .progress-bar .fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2d5016, #4a7c2a);
+            width: 0%;
+            transition: width 0.3s;
+            border-radius: 2px;
+        }
+
+        /* تنسيق العلامات المرجعية */
+        .bookmark-star {
+            color: #f39c12;
+            cursor: pointer;
+            font-size: 24px;
+            transition: all 0.3s;
+        }
+
+        .bookmark-star:hover {
+            transform: scale(1.2);
+        }
+
+        .bookmark-star.inactive {
+            color: #d4c5b5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- رسالة التنبيه -->
+    <div id="toast" class="toast"></div>
+
+    <!-- نافذة البحث -->
+    <div id="searchModal" class="search-modal">
+        <div class="search-content">
+            <h3>🔍 نتائج البحث</h3>
+            <div id="searchResults"></div>
+            <button class="btn btn-secondary" onclick="closeSearch()" style="margin-top:15px; width:100%;">إغلاق</button>
+        </div>
+    </div>
+
+    <!-- زر التمرير للأعلى -->
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <div class="container">
+        <div class="header-decoration"></div>
+
+        <!-- الهيدر -->
+        <div class="header">
+            <h1>📖 <span>تفسير القرآن الكريم</span></h1>
+            <p>📚 تفسير الإمام عبدالرحمن السعدي - رحمه الله</p>
+        </div>
+
+        <!-- منطقة الإدخال -->
+        <div class="input-area">
+            <div class="input-group">
+                <label>📄 الصفحة:</label>
+                <input type="number" id="pageInput" min="1" max="604" value="1" onkeypress="if(event.key==='Enter') loadPage()">
+            </div>
+            <button class="btn btn-primary" onclick="loadPage()">🔍 عرض التفسير</button>
+            <button class="btn btn-gold" onclick="toggleBookmark()">⭐ حفظ</button>
+        </div>
+
+        <!-- القائمة -->
+        <div class="menu-bar">
+            <button class="btn btn-secondary" onclick="showBookmarks()">📌 علاماتي</button>
+            <button class="btn btn-secondary" onclick="openSearch()">🔍 بحث</button>
+            <button class="btn btn-secondary" onclick="saveToFile()">💾 حفظ كملف</button>
+            <button class="btn btn-danger" onclick="clearCache()">🗑️ مسح الكاش</button>
+        </div>
+
+        <!-- شريط التقدم -->
+        <div class="progress-bar" id="progressBar">
+            <div class="fill" id="progressFill"></div>
+        </div>
+
+        <!-- منطقة التفسير -->
+        <div class="tafsir-area" id="tafsirArea">
+            <div id="tafsirContent"></div>
+        </div>
+
+        <!-- حالة التحميل -->
+        <div id="loadingState" class="loading" style="display:none;">
+            <div class="spinner"></div>
+            <p>⏳ جاري تحميل التفسير...</p>
+            <p style="font-size:13px; color:#999;">يرجى الانتظار قليلاً</p>
+        </div>
+
+        <!-- رسالة الترحيب -->
+        <div id="welcomeMessage" style="text-align:center; padding:40px 20px; color:#6b5b4a;">
+            <div style="font-size:60px; margin-bottom:15px;">🕌</div>
+            <h2 style="color:#2d5016;">أهلاً بك في برنامج تفسير القرآن</h2>
+            <p style="margin-top:10px;">أدخل رقم الصفحة (1-604) واضغط "عرض التفسير"</p>
+            <p style="font-size:14px; color:#999; margin-top:20px;">📖 التفسير من كتاب "تيسير الكريم الرحمن" للسعدي</p>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // المتغيرات العامة
+        // ============================================
+        const CACHE_KEY = 'tafsir_cache';
+        const BOOKMARKS_KEY = 'quran_bookmarks';
+        const HISTORY_KEY = 'quran_history';
+        let currentPage = 1;
+        let currentData = null;
+        let isBookmarked = false;
+
+        // ============================================
+        // الوظائف الأساسية
+        // ============================================
+
+        // عرض رسالة
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.background = isError ? '#c0392b' : '#2d5016';
+            toast.className = 'toast show';
+            setTimeout(() => { toast.className = 'toast'; }, 3000);
+        }
+
+        // تحميل الصفحة
+        async function loadPage() {
+            const input = document.getElementById('pageInput');
+            let page = parseInt(input.value);
+
+            if (isNaN(page) || page < 1 || page > 604) {
+                showToast('⚠️ يرجى إدخال رقم صفحة صحيح بين 1 و 604', true);
+                return;
+            }
+
+            currentPage = page;
+            await fetchPageTafsir(page);
+        }
+
+        // جلب التفسير من API أو الكاش
+        async function fetchPageTafsir(page) {
+            const tafsirArea = document.getElementById('tafsirArea');
+            const loading = document.getElementById('loadingState');
+            const welcome = document.getElementById('welcomeMessage');
+            const progressBar = document.getElementById('progressBar');
+            const progressFill = document.getElementById('progressFill');
+
+            // إظهار التحميل
+            tafsirArea.classList.remove('active');
+            welcome.style.display = 'none';
+            loading.style.display = 'block';
+            progressBar.classList.add('active');
+
+            try {
+                // 1. التحقق من الكاش
+                const cached = getCache(page);
+                if (cached) {
+                    currentData = cached;
+                    displayTafsir(cached);
+                    loading.style.display = 'none';
+                    progressBar.classList.remove('active');
+                    tafsirArea.classList.add('active');
+                    addToHistory(page);
+                    return;
+                }
+
+                // 2. جلب البيانات من API
+                const url = `https://api.quran.com/api/v4/verses/by_page/${page}?language=ar&fields=text_uthmani`;
+                const response = await fetch(url);
+
+                if (!response.ok) throw new Error('فشل في جلب البيانات');
+
+                const data = await response.json();
+                const verses = data.verses || [];
+
+                if (verses.length === 0) {
+                    throw new Error('لا توجد آيات في هذه الصفحة');
+                }
+
+                // 3. جلب التفسير لكل آية
+                const pageData = {
+                    page: page,
+                    verses: [],
+                    surahs: new Set()
+                };
+
+                let completed = 0;
+                const total = verses.length;
+
+                for (const verse of verses) {
+                    const surah = verse.chapter_id;
+                    const ayah = verse.verse_number;
+                    const verseKey = verse.verse_key;
+
+                    pageData.surahs.add(surah);
+
+                    // جلب التفسير
+                    const tafsir = await fetchTafsir(surah, ayah);
+
+                    pageData.verses.push({
+                        key: verseKey,
+                        surah: surah,
+                        ayah: ayah,
+                        text: verse.text_uthmani || '',
+                        tafsir: tafsir
+                    });
+
+                    completed++;
+                    const progress = (completed / total) * 100;
+                    progressFill.style.width = progress + '%';
+                }
+
+                // 4. حفظ في الكاش
+                saveCache(page, pageData);
+                currentData = pageData;
+                displayTafsir(pageData);
+                addToHistory(page);
+
+                showToast(`✅ تم تحميل تفسير الصفحة ${page} بنجاح`);
+
+            } catch (error) {
+                console.error(error);
+                showToast('❌ حدث خطأ: ' + error.message, true);
+                // عرض رسالة خطأ في منطقة التفسير
+                document.getElementById('tafsirContent').innerHTML = `
+                            <div style="text-align:center; padding:40px; color:#c0392b;">
+                                <div style="font-size:48px;">😔</div>
+                                <h3>عذراً، حدث خطأ</h3>
+                                <p>${error.message}</p>
+                                <button class="btn btn-primary" onclick="loadPage()" style="margin-top:15px;">🔄 إعادة المحاولة</button>
+                            </div>
+                        `;
+                tafsirArea.classList.add('active');
+            } finally {
+                loading.style.display = 'none';
+                progressBar.classList.remove('active');
+                progressFill.style.width = '0%';
+            }
+        }
+
+        // جلب تفسير آية واحدة
+        async function fetchTafsir(surah, ayah) {
+            try {
+                const url = `https://quran.com/api/v4/tafsirs?verse_key=${surah}:${ayah}&tafsir_id=2`;
+                const response = await fetch(url);
+
+                if (!response.ok) return '⚠️ تعذر جلب التفسير';
+
+                const data = await response.json();
+                const tafsirText = data.tafsirs && data.tafsirs[0] ? data.tafsirs[0].text : '';
+
+                // تنظيف النص من HTML
+                const temp = document.createElement('div');
+                temp.innerHTML = tafsirText;
+                let cleanText = temp.textContent || temp.innerText || '';
+                cleanText = cleanText.replace(/\s+/g, ' ').trim();
+
+                return cleanText || '⚠️ لا يوجد تفسير لهذه الآية';
+
+            } catch (error) {
+                return '⚠️ خطأ في جلب التفسير';
+            }
+        }
+
+        // عرض التفسير في الصفحة
+        function displayTafsir(data) {
+            const content = document.getElementById('tafsirContent');
+            const area = document.getElementById('tafsirArea');
+
+            // التحقق من العلامة المرجعية
+            isBookmarked = isPageBookmarked(data.page);
+
+            // أسماء السور
+            const surahNames = getSurahNames(data.surahs);
+
+            let html = `
+                        <div class="page-header">
+                            <h2>📖 تفسير الصفحة رقم ${data.page}</h2>
+                            <div>
+                                <span class="badge">📚 ${surahNames.join('، ')}</span>
+                                <span class="badge" style="margin-right:10px;">📊 ${data.verses.length} آية</span>
+                                <span class="bookmark-star ${isBookmarked ? '' : 'inactive'}" 
+                                      onclick="toggleBookmark()" 
+                                      title="${isBookmarked ? 'حذف العلامة' : 'إضافة علامة'}">
+                                    ${isBookmarked ? '⭐' : '☆'}
+                                </span>
+                            </div>
+                        </div>
+                    `;
+
+            data.verses.forEach((verse, index) => {
+                const surahName = getSurahName(verse.surah);
+                html += `
+                            <div class="verse-card">
+                                <div>
+                                    <span class="verse-number">${verse.ayah}</span>
+                                    <span class="verse-surah">سورة ${surahName}</span>
+                                </div>
+                                <div class="verse-text">${verse.text}</div>
+                                <div class="verse-tafsir">${verse.tafsir}</div>
+                            </div>
+                        `;
+            });
+
+            content.innerHTML = html;
+            area.classList.add('active');
+
+            // إظهار زر التمرير
+            document.getElementById('scrollTop').style.display = 'block';
+        }
+
+        // ============================================
+        // إدارة الكاش (LocalStorage)
+        // ============================================
+
+        function getCache(page) {
+            try {
+                const all = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
+                return all[page] || null;
+            } catch { return null; }
+        }
+
+        function saveCache(page, data) {
+            try {
+                const all = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
+                all[page] = data;
+                localStorage.setItem(CACHE_KEY, JSON.stringify(all));
+            } catch (error) {
+                console.error('فشل حفظ الكاش:', error);
+            }
+        }
+
+        function clearCache() {
+            if (confirm('🗑️ هل أنت متأكد من مسح جميع الملفات المخزنة؟')) {
+                localStorage.removeItem(CACHE_KEY);
+                showToast('✅ تم مسح الكاش بنجاح');
+                // إعادة تحميل الصفحة الحالية
+                if (currentData) {
+                    fetchPageTafsir(currentData.page);
+                }
+            }
+        }
+
+        // ============================================
+        // إدارة العلامات المرجعية
+        // ============================================
+
+        function getBookmarks() {
+            try {
+                return JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '{}');
+            } catch { return {}; }
+        }
+
+        function saveBookmarks(bookmarks) {
+            localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(bookmarks));
+        }
+
+        function isPageBookmarked(page) {
+            const bookmarks = getBookmarks();
+            return !!bookmarks[page];
+        }
+
+        function toggleBookmark() {
+            if (!currentData) {
+                showToast('⚠️ يرجى تحميل صفحة أولاً', true);
+                return;
+            }
+
+            const page = currentData.page;
+            const bookmarks = getBookmarks();
+
+            if (bookmarks[page]) {
+                delete bookmarks[page];
+                saveBookmarks(bookmarks);
+                isBookmarked = false;
+                showToast(`🗑️ تم حذف العلامة من صفحة ${page}`);
+            } else {
+                bookmarks[page] = {
+                    page: page,
+                    timestamp: new Date().toLocaleString('ar-EG'),
+                    note: ''
+                };
+                saveBookmarks(bookmarks);
+                isBookmarked = true;
+                showToast(`⭐ تم إضافة علامة للصفحة ${page}`);
+            }
+
+            // تحديث عرض العلامة
+            const star = document.querySelector('.bookmark-star');
+            if (star) {
+                star.textContent = isBookmarked ? '⭐' : '☆';
+                star.className = `bookmark-star ${isBookmarked ? '' : 'inactive'}`;
+                star.title = isBookmarked ? 'حذف العلامة' : 'إضافة علامة';
+            }
+        }
+
+        function showBookmarks() {
+            const bookmarks = getBookmarks();
+            const pages = Object.keys(bookmarks);
+
+            if (pages.length === 0) {
+                showToast('❌ لا توجد علامات مرجعية', true);
+                return;
+            }
+
+            let html = '<h3>📌 العلامات المرجعية</h3>';
+            pages.sort((a, b) => parseInt(a) - parseInt(b));
+
+            for (const page of pages) {
+                const info = bookmarks[page];
+                html += `
+                            <div style="display:flex; justify-content:space-between; align-items:center; padding:10px; border-bottom:1px solid #eee;">
+                                <div>
+                                    <strong>📄 صفحة ${page}</strong>
+                                    <div style="font-size:12px; color:#999;">${info.timestamp}</div>
+                                </div>
+                                <div>
+                                    <button class="btn btn-primary" onclick="loadBookmarkPage(${page})" style="padding:5px 15px; font-size:13px;">عرض</button>
+                                    <button class="btn btn-danger" onclick="removeBookmark(${page})" style="padding:5px 10px; font-size:13px;">✕</button>
+                                </div>
+                            </div>
+                        `;
+            }
+
+            // عرض في نافذة منبثقة
+            const modal = document.getElementById('searchModal');
+            document.getElementById('searchResults').innerHTML = html;
+            modal.classList.add('active');
+        }
+
+        function loadBookmarkPage(page) {
+            document.getElementById('pageInput').value = page;
+            closeSearch();
+            loadPage();
+        }
+
+        function removeBookmark(page) {
+            if (confirm(`هل تريد حذف العلامة من صفحة ${page}؟`)) {
+                const bookmarks = getBookmarks();
+                delete bookmarks[page];
+                saveBookmarks(bookmarks);
+                showBookmarks(); // تحديث القائمة
+                showToast(`✅ تم حذف العلامة من صفحة ${page}`);
+            }
+        }
+
+        // ============================================
+        // إدارة السجل
+        // ============================================
+
+        function getHistory() {
+            try {
+                return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+            } catch { return []; }
+        }
+
+        function addToHistory(page) {
+            const history = getHistory();
+            // إزالة التكرارات
+            const filtered = history.filter(h => h.page !== page);
+            filtered.unshift({
+                page: page,
+                timestamp: new Date().toLocaleString('ar-EG')
+            });
+            // الاحتفاظ بآخر 20
+            if (filtered.length > 20) filtered.length = 20;
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(filtered));
+        }
+
+        // ============================================
+        // أسماء السور
+        // ============================================
+
+        const SURAH_NAMES = {
+            1: 'الفاتحة', 2: 'البقرة', 3: 'آل عمران', 4: 'النساء', 5: 'المائدة',
+            6: 'الأنعام', 7: 'الأعراف', 8: 'الأنفال', 9: 'التوبة', 10: 'يونس',
+            11: 'هود', 12: 'يوسف', 13: 'الرعد', 14: 'إبراهيم', 15: 'الحجر',
+            16: 'النحل', 17: 'الإسراء', 18: 'الكهف', 19: 'مريم', 20: 'طه',
+            21: 'الأنبياء', 22: 'الحج', 23: 'المؤمنون', 24: 'النور', 25: 'الفرقان',
+            26: 'الشعراء', 27: 'النمل', 28: 'القصص', 29: 'العنكبوت', 30: 'الروم',
+            31: 'لقمان', 32: 'السجدة', 33: 'الأحزاب', 34: 'سبأ', 35: 'فاطر',
+            36: 'يس', 37: 'الصافات', 38: 'ص', 39: 'الزمر', 40: 'غافر',
+            41: 'فصلت', 42: 'الشورى', 43: 'الزخرف', 44: 'الدخان', 45: 'الجاثية',
+            46: 'الأحقاف', 47: 'محمد', 48: 'الفتح', 49: 'الحجرات', 50: 'ق',
+            51: 'الذاريات', 52: 'الطور', 53: 'النجم', 54: 'القمر', 55: 'الرحمن',
+            56: 'الواقعة', 57: 'الحديد', 58: 'المجادلة', 59: 'الحشر', 60: 'الممتحنة',
+            61: 'الصف', 62: 'الجمعة', 63: 'المنافقون', 64: 'التغابن', 65: 'الطلاق',
+            66: 'التحريم', 67: 'الملك', 68: 'القلم', 69: 'الحاقة', 70: 'المعارج',
+            71: 'نوح', 72: 'الجن', 73: 'المزمل', 74: 'المدثر', 75: 'القيامة',
+            76: 'الإنسان', 77: 'المرسلات', 78: 'النبأ', 79: 'النازعات', 80: 'عبس',
+            81: 'التكوير', 82: 'الانفطار', 83: 'المطففين', 84: 'الانشقاق', 85: 'البروج',
+            86: 'الطارق', 87: 'الأعلى', 88: 'الغاشية', 89: 'الفجر', 90: 'البلد',
+            91: 'الشمس', 92: 'الليل', 93: 'الضحى', 94: 'الشرح', 95: 'التين',
+            96: 'العلق', 97: 'القدر', 98: 'البينة', 99: 'الزلزلة', 100: 'العاديات',
+            101: 'القارعة', 102: 'التكاثر', 103: 'العصر', 104: 'الهمزة', 105: 'الفيل',
+            106: 'قريش', 107: 'الماعون', 108: 'الكوثر', 109: 'الكافرون', 110: 'النصر',
+            111: 'المسد', 112: 'الإخلاص', 113: 'الفلق', 114: 'الناس'
+        };
+
+        function getSurahName(num) {
+            return SURAH_NAMES[num] || `سورة ${num}`;
+        }
+
+        function getSurahNames(set) {
+            if (set instanceof Set) {
+                return Array.from(set).sort((a, b) => a - b).map(s => getSurahName(s));
+            }
+            return [];
+        }
+
+        // ============================================
+        // البحث
+        // ============================================
+
+        function openSearch() {
+            const keyword = prompt('🔍 أدخل كلمة للبحث في التفسير:');
+            if (!keyword || keyword.trim() === '') return;
+
+            // البحث في الصفحة الحالية إذا كانت محملة
+            if (!currentData) {
+                showToast('⚠️ يرجى تحميل صفحة أولاً للبحث فيها', true);
+                return;
+            }
+
+            const results = [];
+            for (const verse of currentData.verses) {
+                if (verse.text.includes(keyword) || verse.tafsir.includes(keyword)) {
+                    results.push(verse);
+                }
+            }
+
+            let html = `<h3>🔍 نتائج البحث عن: "${keyword}"</h3>`;
+            html += `<p>تم العثور على ${results.length} نتيجة في الصفحة ${currentData.page}</p>`;
+
+            if (results.length === 0) {
+                html += `<p style="color:#999;">❌ لا توجد نتائج</p>`;
+            } else {
+                for (const result of results) {
+                    html += `
+                                <div class="search-result-item">
+                                    <strong>الآية ${result.ayah} (سورة ${getSurahName(result.surah)})</strong>
+                                    <div style="margin:5px 0; font-size:14px; color:#666;">${highlightText(result.text, keyword)}</div>
+                                    <div style="font-size:13px; color:#888;">${highlightText(result.tafsir.substring(0, 200), keyword)}...</div>
+                                </div>
+                            `;
+                }
+            }
+
+            document.getElementById('searchResults').innerHTML = html;
+            document.getElementById('searchModal').classList.add('active');
+        }
+
+        function highlightText(text, keyword) {
+            const regex = new RegExp(keyword, 'gi');
+            return text.replace(regex, match => `<span class="highlight">${match}</span>`);
+        }
+
+        function closeSearch() {
+            document.getElementById('searchModal').classList.remove('active');
+        }
+
+        // إغلاق البحث عند الضغط خارج النافذة
+        document.getElementById('searchModal').addEventListener('click', function(e) {
+            if (e.target === this) closeSearch();
+        });
+
+        // ============================================
+        // حفظ كملف
+        // ============================================
+
+        function saveToFile() {
+            if (!currentData) {
+                showToast('⚠️ يرجى تحميل صفحة أولاً', true);
+                return;
+            }
+
+            let content = `تفسير الصفحة رقم ${currentData.page}\n`;
+            content += '='.repeat(50) + '\n\n';
+
+            for (const verse of currentData.verses) {
+                content += `الآية ${verse.ayah} (سورة ${getSurahName(verse.surah)})\n`;
+                content += `${verse.text}\n`;
+                content += `التفسير: ${verse.tafsir}\n`;
+                content += '-'.repeat(40) + '\n\n';
+            }
+
+            // إنشاء ملف للتحميل
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `تفسير_الصفحة_${currentData.page}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast(`✅ تم حفظ تفسير الصفحة ${currentData.page} كملف`);
+        }
+
+        // ============================================
+        // أحداث الصفحة
+        // ============================================
+
+        // تحميل الصفحة عند الضغط على Enter في حقل الإدخال
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeSearch();
+            }
+        });
+
+        // عرض زر التمرير عند التمرير
+        window.addEventListener('scroll', function() {
+            const btn = document.getElementById('scrollTop');
+            if (window.scrollY > 300) {
+                btn.style.display = 'block';
+            } else {
+                btn.style.display = 'none';
+            }
+        });
+
+        // تحميل صفحة افتراضية عند فتح الصفحة
+        window.addEventListener('DOMContentLoaded', function() {
+            // التحقق من وجود صفحة في السجل
+            const history = getHistory();
+            if (history.length > 0) {
+                document.getElementById('pageInput').value = history[0].page;
+                loadPage();
+            } else {
+                // عرض صفحة 1
+                loadPage();
+            }
+        });
+
+        console.log('🕌 برنامج تفسير القرآن الكريم جاهز!');
+        console.log('📚 تفسير الإمام عبدالرحمن السعدي');
+    </script>
+
+</body>
+</html>
